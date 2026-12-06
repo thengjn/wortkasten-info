@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wortkasten · German vocabulary trainer</title>
+<meta name="description" content="Wortkasten is a free, invite-only German vocabulary trainer for Turkish speakers. Goethe A1 and A2 word lists, spaced repetition, five practice modes and push reminders, built as an installable web app.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151C" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wortkasten · German vocabulary, one card at a time">
+<meta property="og:description" content="A free, invite-only word trainer for Turkish speakers learning German. Spaced repetition, five practice modes, natural audio and push reminders.">
+<meta property="og:image" content="https://wortkasten-info.vercel.app/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Wortkasten, back to top"><span class="brand-mark" aria-hidden="true">W</span><span>Wortkasten</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#practice">Practice</a>
+      <a href="#app">The app</a>
+      <a href="#built">How it's built</a>
+    </nav>
+    <div class="top-actions">
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-sm" href="https://wortkasten.vercel.app">Open app</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero: the card box itself -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>German vocabulary, one card at a time.</h1>
+      <p class="lead">Wortkasten is a word trainer for Turkish speakers preparing for the Goethe A1 and A2 exams. You type the answer, the card box decides when you see the word again.</p>
+      <p class="hero-facts">All 1,402 words of the official lists, every example sentence translated into Turkish, and about 3,200 audio clips spoken in a natural voice.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#box">Try the card box</a>
+        <a class="btn btn-ghost" href="#built">See how it's built</a>
+      </div>
+    </div>
+
+    <div class="box" id="box" aria-labelledby="boxTitle">
+      <h2 id="boxTitle" class="visually-hidden">Interactive card box demo</h2>
+      <div class="card-stage">
+        <button class="kcard" id="kcard" type="button" aria-live="polite" aria-label="Flip card">
+          <span class="kcard-front">
+            <span class="kcard-lv" id="cLv">A1</span>
+            <span class="kcard-word"><span class="art" id="cArt">die</span> <span id="cWord">Wohnung</span></span>
+            <span class="kcard-hint">Tap to see the answer</span>
+          </span>
+          <span class="kcard-back">
+            <span class="kcard-tr" id="cTr">daire</span>
+            <span class="kcard-en" id="cEn">flat, apartment</span>
+            <span class="kcard-ex" id="cEx">Seit wann haben Sie diese Wohnung?</span>
+            <span class="kcard-ext" id="cExt">Bu daire ne zamandan beri sizde?</span>
+          </span>
+        </button>
+      </div>
+      <div class="box-actions">
+        <button class="btn btn-ghost" type="button" id="bForgot">Forgot</button>
+        <button class="btn" type="button" id="bKnew">Knew it</button>
+      </div>
+      <ol class="slots" id="slots" aria-label="Compartments of the card box">
+        <li data-box="0"><span class="slot-cards" aria-hidden="true"></span><b>today</b><small class="cnt">0 cards</small></li>
+        <li data-box="1"><span class="slot-cards" aria-hidden="true"></span><b>1 day</b><small class="cnt">0 cards</small></li>
+        <li data-box="2"><span class="slot-cards" aria-hidden="true"></span><b>2 days</b><small class="cnt">0 cards</small></li>
+        <li data-box="3"><span class="slot-cards" aria-hidden="true"></span><b>4 days</b><small class="cnt">0 cards</small></li>
+        <li data-box="4"><span class="slot-cards" aria-hidden="true"></span><b>8 days</b><small class="cnt">0 cards</small></li>
+        <li data-box="5"><span class="slot-cards" aria-hidden="true"></span><b>16 days</b><small class="cnt">0 cards</small></li>
+      </ol>
+      <p class="box-note" id="boxNote">A word you know moves one compartment to the right and comes back later. A word you forgot goes back to the start.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Practice modes -->
+<section class="sec" id="practice" aria-labelledby="practiceTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="practiceTitle">Five ways to practise a word</h2>
+      <p>Knowing what <i lang="de">Zug</i> means is not the same as hearing it, using it in a sentence or remembering that it is <i lang="de">der</i>. Each mode keeps its own progress.</p>
+    </div>
+
+    <div class="modes">
+      <article class="mode">
+        <div class="mode-demo">
+          <div class="demo-q"><span class="art art-die">die</span> Straße</div>
+          <div class="demo-in">cadde<span class="caret" aria-hidden="true"></span></div>
+        </div>
+        <div class="mode-text">
+          <h3>Meaning</h3>
+          <p>See the German word and type the Turkish meaning. Any listed translation counts, and a missing <i>ş</i> or a one-letter typo is forgiven with a gentle note.</p>
+        </div>
+      </article>
+
+      <article class="mode">
+        <div class="mode-demo">
+          <div class="demo-q demo-listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="demo-cap">only audio, no text</span></div>
+          <div class="demo-in">tren istasyonu<span class="caret" aria-hidden="true"></span></div>
+        </div>
+        <div class="mode-text">
+          <h3>Listening</h3>
+          <p>Hear the word without seeing it and type what it means. This trains the ear for the listening part of the exam.</p>
+        </div>
+      </article>
+
+      <article class="mode">
+        <div class="mode-demo">
+          <div class="demo-q demo-sent" lang="de">Ich fahre gern mit dem <span class="gap">Z _ _</span>.</div>
+          <div class="demo-sub">Trenle gitmeyi severim.</div>
+        </div>
+        <div class="mode-text">
+          <h3>Fill the gap</h3>
+          <p>A real example sentence with the word missing. The app finds the inflected form inside the sentence, so you practise real forms like <i lang="de">fährst</i>, <i lang="de">gefahren</i> or <i lang="de">Zügen</i>, not only the dictionary entry.</p>
+        </div>
+      </article>
+
+      <article class="mode">
+        <div class="mode-demo">
+          <div class="demo-q"><span class="art-blank">___</span> Brötchen</div>
+          <div class="arts" aria-hidden="true"><span class="art-chip der">der</span><span class="art-chip die">die</span><span class="art-chip das is-right">das</span></div>
+        </div>
+        <div class="mode-text">
+          <h3>der, die or das</h3>
+          <p>Pick the article. The colours follow the convention of German classrooms: blue for <i lang="de">der</i>, red for <i lang="de">die</i>, green for <i lang="de">das</i>, and they stay the same everywhere in the app.</p>
+        </div>
+      </article>
+
+      <article class="mode">
+        <div class="mode-demo">
+          <div class="demo-q"><span class="art art-der">der</span> Kühlschrank</div>
+          <div class="demo-score"><span class="score">86</span><span class="bars" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="y"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="g"></i></span></div>
+        </div>
+        <div class="mode-text">
+          <h3>Pronunciation <span class="tag">optional</span></h3>
+          <p>Say the word aloud and get a score from 0 to 100, with a colour for every sound. Built on Azure speech assessment and switched on per person, because it is the only feature that costs money to run.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Screens -->
+<section class="sec sec-tint" id="app" aria-labelledby="appTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="appTitle">What it looks like</h2>
+      <p>The interface is in Turkish, because that is who it is for. It installs from the browser to the home screen and works like a native app on iPhone and Android.</p>
+    </div>
+  </div>
+  <div class="shots" tabindex="0" aria-label="App screenshots, scroll horizontally">
+    <figure><img src="/img/home.webp" alt="Home screen with goal progress, a 13-day streak and today's points ring" width="390" height="844" loading="lazy"><figcaption>Home: goal, streak and today's points</figcaption></figure>
+    <figure><img src="/img/card.webp" alt="A card showing die Wohnung with an answer field" width="390" height="844" loading="lazy"><figcaption>A card waiting for the answer</figcaption></figure>
+    <figure><img src="/img/answer.webp" alt="Result screen: correct, plus 3 points, example sentence with Turkish translation" width="390" height="844" loading="lazy"><figcaption>Answer, example sentence and self-rating</figcaption></figure>
+    <figure><img src="/img/cloze.webp" alt="Fill-the-gap exercise with a letter hint" width="390" height="844" loading="lazy"><figcaption>Fill the gap, with letter hints</figcaption></figure>
+    <figure><img src="/img/article.webp" alt="Article quiz with der, die and das buttons in blue, red and green" width="390" height="844" loading="lazy"><figcaption>der, die or das</figcaption></figure>
+    <figure><img src="/img/league.webp" alt="Weekly league with four friends ranked by points" width="390" height="844" loading="lazy"><figcaption>Weekly league with friends</figcaption></figure>
+    <figure><img src="/img/stats.webp" alt="Statistics with a 14-day bar chart and a 12-week calendar" width="390" height="844" loading="lazy"><figcaption>Statistics</figcaption></figure>
+  </div>
+</section>
+
+<!-- Habit -->
+<section class="sec" aria-labelledby="habitTitle">
+  <div class="wrap habit">
+    <div class="sec-head">
+      <h2 id="habitTitle">Small daily sessions add up</h2>
+      <p>Vocabulary sticks through repetition over weeks, so the app is designed to bring you back for ten minutes a day, not to keep you for an hour.</p>
+    </div>
+    <dl class="habit-list">
+      <div><dt>Daily goal</dt><dd>Choose 20, 50 or 100 points a day. Harder modes give more points, and a new word you get right on the first try earns a bonus.</dd></div>
+      <div><dt>Streaks with a safety net</dt><dd>Miss one day a week and the streak freeze keeps your run alive automatically.</dd></div>
+      <div><dt>A league among friends</dt><dd>Points reset every Monday. Last week's top three get a medal, and anyone can hide from the ranking.</dd></div>
+      <div><dt>Reminders that know your day</dt><dd>A push notification at the time you choose. It says how many words are due, how far you are from your goal, or that your streak is in danger, and stays quiet once you are done.</dd></div>
+      <div><dt>Hard words</dt><dd>Words you keep getting wrong collect in their own list, ready for a focused round.</dd></div>
+      <div><dt>The 100 most common words</dt><dd>A separate set of everyday words like <i lang="de">ich</i>, <i lang="de">haben</i> and <i lang="de">weil</i>, for a fast start.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Engineering -->
+<section class="sec sec-tint" id="built" aria-labelledby="builtTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="builtTitle">How it's built</h2>
+      <p>A static web app with no server of its own. The browser talks to Supabase, and two small functions handle the only jobs that need a secret key. It runs entirely on free tiers.</p>
+    </div>
+
+    <figure class="arch">
+      <svg viewBox="0 0 960 470" role="img" aria-labelledby="archT archD">
+        <title id="archT">Architecture</title>
+        <desc id="archD">The installable web app on the phone loads static files from Vercel and talks to Supabase for sign-in, the Postgres database with row level security, and audio storage. A scheduled job calls the reminder function, which sends push notifications through Apple and Google back to the device. The optional pronunciation function forwards recordings to Azure Speech.</desc>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="a-head"/></marker>
+          <marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="a-head-y"/></marker></defs>
+        <rect x="20" y="120" width="200" height="190" rx="18" class="a-box a-strong"/>
+        <text x="120" y="152" class="a-t">Phone or browser</text>
+        <text x="120" y="182" class="a-s">Installable web app</text>
+        <text x="120" y="204" class="a-s">Service worker</text>
+        <text x="120" y="226" class="a-s">Offline queue</text>
+        <text x="120" y="248" class="a-s">Cached audio</text>
+        <text x="120" y="282" class="a-s a-mute">plain HTML, CSS, JS</text>
+        <rect x="290" y="20" width="190" height="80" rx="14" class="a-box"/>
+        <text x="385" y="54" class="a-t">Vercel</text>
+        <text x="385" y="78" class="a-s a-mute">static files, security headers</text>
+        <rect x="290" y="130" width="390" height="280" rx="18" class="a-box a-group"/>
+        <text x="485" y="160" class="a-t">Supabase</text>
+        <rect x="310" y="180" width="170" height="54" rx="10" class="a-box"/><text x="395" y="212" class="a-s">Auth, invite only</text>
+        <rect x="490" y="180" width="170" height="54" rx="10" class="a-box"/><text x="575" y="203" class="a-s">Postgres</text><text x="575" y="222" class="a-s a-mute">row level security</text>
+        <rect x="310" y="246" width="170" height="54" rx="10" class="a-box"/><text x="395" y="278" class="a-s">Storage: audio</text>
+        <rect x="490" y="246" width="170" height="54" rx="10" class="a-box"/><text x="575" y="278" class="a-s">Cron, every 15 min</text>
+        <rect x="310" y="312" width="170" height="80" rx="10" class="a-box a-dash"/><text x="395" y="346" class="a-s">Function: pronounce</text><text x="395" y="366" class="a-s a-mute">optional</text>
+        <rect x="490" y="312" width="170" height="80" rx="10" class="a-box a-fn"/><text x="575" y="346" class="a-s">Function: remind</text><text x="575" y="366" class="a-s a-mute">push reminders</text>
+        <rect x="750" y="190" width="190" height="64" rx="14" class="a-box"/><text x="845" y="218" class="a-s">Apple / Google</text><text x="845" y="238" class="a-s a-mute">push services</text>
+        <rect x="750" y="340" width="190" height="48" rx="14" class="a-box a-dash"/><text x="845" y="369" class="a-s">Azure Speech</text>
+        <path d="M110 118 V 60 H 286" class="a-line" marker-end="url(#ah)"/>
+        <path d="M222 215 H 286" class="a-line" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path d="M575 300 V 309" class="a-line" marker-end="url(#ah)"/>
+        <path d="M660 340 C 710 340, 700 222, 747 222" class="a-line a-push" marker-end="url(#ahy)"/>
+        <path d="M845 188 V 112 H 190 V 116" class="a-line a-push" marker-end="url(#ahy)"/>
+        <text x="715" y="104" class="a-s a-mute">notification to the device</text>
+        <path d="M395 392 V 440 H 845 V 391" class="a-line a-dashl" marker-end="url(#ah)"/>
+      </svg>
+      <figcaption class="arch-hint">Swipe sideways to see the whole diagram.</figcaption>
+    </figure>
+
+    <div class="cols">
+      <div>
+        <h3>Security by design</h3>
+        <ul class="ticks">
+          <li><b>Invite only.</b> Public sign-up is off. Invited users are approved automatically; anyone else stays locked out until an admin approves them.</li>
+          <li><b>Access is decided by the database.</b> Every table has row level security that checks both who you are and whether you are approved, so the public key in the browser can't be misused.</li>
+          <li><b>Secrets stay on the server.</b> Push and speech keys live only in Supabase function secrets, never in the code or the browser. The push key pair is generated in the admin's own browser.</li>
+          <li><b>Limits the user can't change.</b> The daily pronunciation quota is counted inside the database in one atomic step, and unused attempts are refunded.</li>
+          <li><b>Hardened delivery.</b> A strict content security policy, no framing, no indexing by search engines, and all user text escaped before it is shown.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Details worth knowing</h3>
+        <ul class="ticks">
+          <li><b>Offline first.</b> Answers are saved in a local queue and synced when the connection is back. Writes to the same row are merged first.</li>
+          <li><b>Safe rollouts.</b> If a database update hasn't been applied yet, the app notices and keeps working without the new feature.</li>
+          <li><b>Smart reminders.</b> A scheduled job checks each user's local time, due words and streak, then sends an encrypted, signed web push.</li>
+          <li><b>Audio on the device.</b> Recordings are converted to 16 kHz WAV in the browser before they are scored.</li>
+          <li><b>Tested.</b> Playwright user flows on a phone-sized screen, database rules checked against different users, push encryption verified by decrypting the payload.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="stack" aria-label="Technologies">
+      <li>JavaScript</li><li>Service Worker</li><li>Web Push</li><li>Web Audio</li><li>WebCrypto</li><li>Supabase</li><li>PostgreSQL + RLS</li><li>Deno Edge Functions</li><li>pg_cron</li><li>Vercel</li><li>Google Text-to-Speech</li><li>Azure Speech</li><li>Playwright</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="sec closing" aria-labelledby="closeTitle">
+  <div class="wrap closing-in">
+    <h2 id="closeTitle">Shared with a small circle</h2>
+    <p>Wortkasten is private: it runs for a few friends who are learning German together, so new accounts are by invitation only. If you know me and want to join, ask for an invite. The full write-up and source code are on GitHub.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://github.com/">Read the code on GitHub</a>
+      <a class="btn btn-ghost" href="https://wortkasten.vercel.app">Sign in to the app</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Built by <span id="author">Engin</span> while learning German. The word selection follows the Goethe-Zertifikat A1 and A2 word lists; Wortkasten is not affiliated with the Goethe-Institut.</p>
+    <p>The card box method goes back to Sebastian Leitner, a German science journalist, who described it in 1972.</p>
+  </div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>
